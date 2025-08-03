@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Binômage Étudiant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Système de Binômage Étudiant</h1>
+            <p>Jumelage intelligent d'étudiants par filière et niveau</p>
+        </header>
+
+        <!-- Message d'alerte -->
+        <div id="message" class="message hidden"></div>
+
+        <div class="main-grid">
+            <!-- Formulaire d'inscription -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user-plus"></i> Inscription Étudiant</h2>
+                </div>
+                <div class="card-content">
+                    <form id="studentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom">Nom</label>
+                                <input type="text" id="nom" placeholder="Nom de famille" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom</label>
+                                <input type="text" id="prenom" placeholder="Prénom" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="filiere">Filière</label>
+                            <input type="text" id="filiere" placeholder="Saisir votre filière (ex: Informatique, Mathématiques, etc.)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="niveau">Niveau</label>
+                            <select id="niveau" required>
+                                <option value="">Sélectionner un niveau</option>
+                                <option value="L1">L1</option>
+                                <option value="L2">L2</option>
+                                <option value="L3">L3</option>
+                                <option value="M1">M1</option>
+                                <option value="M2">M2</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">
+                            <i class="fas fa-user-plus"></i> Inscrire l'étudiant
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Actions et statistiques -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-users"></i> Actions et Statistiques</h2>
+                </div>
+                <div class="card-content">
+                    <div class="stats-grid">
+                        <div class="stat-card blue">
+                            <div class="stat-number" id="studentCount">0</div>
+                            <div class="stat-label">Étudiants inscrits</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-number" id="pairingCount">0</div>
+                            <div class="stat-label">Jumelages actifs</div>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="createPairings" class="btn btn-primary full-width" disabled>
+                            <i class="fas fa-random"></i> Créer les jumelages
+                        </button>
+                        <button id="deleteAllPairings" class="btn btn-outline full-width" disabled>
+                            <i class="fas fa-trash"></i> Supprimer tous les jumelages
+                        </button>
+                        <button id="deleteAllStudents" class="btn btn-danger full-width" disabled>
+                            <i class="fas fa-trash"></i> Supprimer tous les étudiants
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Liste des étudiants par filière -->
+        <div id="studentsSection" class="card hidden">
+            <div class="card-header">
+                <h2>Étudiants inscrits par filière</h2>
+            </div>
+            <div class="card-content">
+                <div id="studentsList" class="students-grid"></div>
+            </div>
+        </div>
+
+        <!-- Jumelages -->
+        <div id="pairingsSection" class="card hidden">
+            <div class="card-header">
+                <h2>Jumelages créés</h2>
+            </div>
+            <div class="card-content">
+                <div id="pairingsList" class="pairings-grid"></div>
+            </div>
+        </div>
+
+        <!-- Règles de jumelage -->
+        <div class="card rules-card">
+            <div class="card-header">
+                <h2>Règles de jumelage</h2>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li>Les étudiants doivent être de la même filière</li>
+                    <li>Les étudiants doivent être de niveaux différents</li>
+                    <li>Chaque étudiant ne peut être jumelé qu'une seule fois</li>
+                    <li>Le système privilégie les jumelages optimaux</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
